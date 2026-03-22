@@ -1,0 +1,15 @@
+[Unit]
+Description=Coffee shop Telegram bots (buyer, barista, admin)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/bot_cursor
+EnvironmentFile=/opt/bot_cursor/.env
+ExecStart=/opt/bot_cursor/.venv/bin/python -u run_all_bots.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

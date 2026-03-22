@@ -1,0 +1,14 @@
+# Render Blueprint для ботов кофейни
+# Создайте Background Worker, добавьте переменные из .env.example
+
+services:
+  - type: worker
+    name: coffee-bots
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u run_all_bots.py
+    envVars:
+      - key: DB_PATH
+        value: /tmp/coffee_menu.db
+        # На Render бесплатный план: /tmp сбрасывается при перезапуске.
+      # Остальные переменные задайте в панели Render (BOT_TOKEN, PAYMENT_TOKEN и т.д.)

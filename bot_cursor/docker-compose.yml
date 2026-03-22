@@ -1,0 +1,15 @@
+# Запуск ботов кофейни локально или на VPS.
+# Перед запуском: скопируйте .env.example в .env и заполните токены.
+
+services:
+  bots:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DB_PATH=/data/coffee_menu.db
+    volumes:
+      - db_data:/data
+
+volumes:
+  db_data:
